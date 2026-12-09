@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawrence Cheng</title>
+<meta name="description" content="Lawrence Cheng, senior at National Taiwan University and software engineer intern on the detail routing team at Cadence Design Systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demos.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="name" href="index.html">Lawrence Cheng</a>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="playground.html">Playground</a></nav>
+  <a class="chip" href="https://github.com/Lawrence-Cheng">GitHub</a>
+  <button class="chip" id="goto" type="button">Go to<kbd>Ctrl K</kbd></button>
+</header>
+
+<main>
+<section class="hero">
+  <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Lawrence Cheng" width="1000" height="1000">
+  <div>
+    <h1>Lawrence Cheng</h1>
+    <p class="role">Senior at National Taiwan University, Materials Science and Engineering with a minor in Electrical Engineering</p>
+    <p class="role">Software Engineer Intern on the Detail Route Team at Cadence Design Systems</p>
+    <p class="first">I started on the device side of the chip, in packaging metallurgy, and moved toward the algorithms that decide where the wires go. At Cadence I write C++ in NanoRoute, the routing engine of Innovus. Before that I did undergraduate research in four labs at NTU, on chip packaging, hardware accelerators, Bayesian optimization of material formulations, and image segmentation.</p>
+    <div class="actions"><a class="btn solid" href="projects.html">See the projects</a><a class="btn" href="experience.html">Read my experience</a><a class="btn" href="https://github.com/Lawrence-Cheng">GitHub</a></div>
+  </div>
+</section>
+
+<dl class="strip">
+  <div><dt>Interests</dt><dd>Physical design and routing, learning-based optimization, machine learning for EDA</dd></div>
+  <div><dt>Languages</dt><dd>C and C++, Python, Verilog, Tcl</dd></div>
+  <div><dt>Tools</dt><dd>Cadence Innovus and NanoRoute, Synopsys VCS and Design Compiler</dd></div>
+  <div><dt>Graduating</dt><dd>December 2026, B.S. from National Taiwan University</dd></div>
+</dl>
+
+<section class="block work">
+  <figure class="window">
+    <canvas id="route" width="900" height="900" role="img" aria-label="Routing result of 200 two-pin nets on a 50 by 50 grid with two metal layers"></canvas>
+    <figcaption class="bar"><span class="grow">Output of my <a href="https://github.com/Lawrence-Cheng/Global_Router">global router</a>: 200 nets, 50&times;50 grid, zero overflow.</span>
+      <span class="key"><i style="background:#4ea1ff"></i>metal 1</span><span class="key"><i style="background:#ff5d8f"></i>metal 2</span>
+      <button type="button" id="replay">Replay</button></figcaption>
+  </figure>
+  <div>
+    <h2>Results</h2>
+    <p class="lead">Every value is measured, and each project links to the code that produced it.</p>
+    <div class="scroll"><table class="report">
+      <thead><tr><th>Measurement</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/Lawrence-Cheng/Global_Router">Global Router</a>: benchmarks routed with zero overflow</td><td>4 of 6</td></tr>
+        <tr><td><a href="https://github.com/Lawrence-Cheng/Global_Router">Global Router</a>: runtime on the largest benchmark, 2,000 nets</td><td>56 s</td></tr>
+        <tr><td><a href="experience.html">NanoRoute</a>: runtime of track selection for via pillars</td><td>10% faster</td></tr>
+        <tr><td><a href="https://github.com/Lawrence-Cheng/Single_Cycle_RISC_V">Single-Cycle RISC-V</a>: clock period, 9,193 standard cells</td><td>3.0 ns</td></tr>
+        <tr><td><a href="https://github.com/Lawrence-Cheng/Image_Segmentation">Image Segmentation</a>: regions after four merge stages</td><td>871 to 500</td></tr>
+        <tr><td><a href="https://github.com/Lawrence-Cheng/Maximum_Planar_Subset">Maximum Planar Subset</a>: top-down against bottom-up</td><td>7 times faster</td></tr>
+        <tr><td><a href="experience.html">Bayesian optimization</a>: iterations to meet all three specifications</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="more"><a href="playground.html#router">Route your own nets in the playground</a></p>
+  </div>
+</section>
+</main>
+
+<footer><span>Lawrence Cheng, Taipei, Taiwan</span><a href="https://github.com/Lawrence-Cheng">github.com/Lawrence-Cheng</a></footer>
+</div>
+<script src="assets/routes.js"></script>
+<script src="assets/route-draw.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

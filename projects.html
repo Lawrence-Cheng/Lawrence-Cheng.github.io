@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Lawrence Cheng</title>
+<meta name="description" content="Lawrence Cheng, senior at National Taiwan University and software engineer intern on the detail routing team at Cadence Design Systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demos.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="name" href="index.html">Lawrence Cheng</a>
+  <nav aria-label="Pages"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="experience.html">Experience</a><a href="playground.html">Playground</a></nav>
+  <a class="chip" href="https://github.com/Lawrence-Cheng">GitHub</a>
+  <button class="chip" id="goto" type="button">Go to<kbd>Ctrl K</kbd></button>
+</header>
+
+<main>
+<h1 class="page">Projects</h1>
+<p class="lead">Each project starts from a question. Below it is what I built, what I found, and what is still open. Six of them run in the playground.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter projects">
+  <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="routing" aria-pressed="false">Routing and algorithms</button><button type="button" data-f="hardware" aria-pressed="false">Hardware</button><button type="button" data-f="vision" aria-pressed="false">Vision</button><button type="button" data-f="systems" aria-pressed="false">Systems</button>
+</div>
+<article class="case" data-cat="routing">
+  <img src="assets/router.png" alt="" loading="lazy">
+  <div>
+    <h2>Global Router</h2>
+    <p class="src">Algorithms course, Fall 2025, C++17. Problem modified from the ISPD 2024 Global Routing Contest</p>
+    <p class="q">How do you connect thousands of pin pairs on two metal layers when each spot on the grid has room for only a few wires?</p>
+    <p>A negotiation-based router. It routes every net, then removes and reroutes all of them against congestion costs that grow each iteration, for up to 150 iterations. It searches with weighted A* early for speed and switches to Dijkstra once overflow stops changing.</p>
+    <ul><li>Zero overflow on 4 of 6 benchmarks, and every output passes the course evaluator.</li><li>Symmetric paths kept swapping places, so I added random noise of up to 5% of the history cost to break the tie.</li><li>When overflow stalls below 50, multiplying the history cost of the overflowing cells by 10 forces those nets into a new topology.</li></ul>
+    <p class="left"><b>Still open.</b> 13 overflow remains on each of the two densest benchmarks.</p>
+    <div class="nums"><span><b>2,000 nets</b> in 56 s</span><span><b>216 by 201</b> largest grid</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#router">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Global_Router">Code</a></div>
+  </div>
+</article>
+<article class="case" data-cat="hardware">
+  <img src="assets/datapath.svg" alt="" loading="lazy" style="object-fit:contain;padding:10px">
+  <div>
+    <h2>Single-Cycle RISC-V Processor</h2>
+    <p class="src">Digital System Design course, Spring 2026, Verilog</p>
+    <p class="q">What is the least hardware that can fetch, decode, execute, and write back an instruction within one clock cycle?</p>
+    <p>A core of twelve modules that runs ten instructions: add, sub, and, or, slt, lw, sw, beq, jal, and jalr. I synthesized it to standard cells with Synopsys Design Compiler.</p>
+    <ul><li>It meets timing at a 3.0 ns clock and passes gate-level simulation.</li><li>The next PC takes two multiplexers: one picks the branch or jal target, and a second replaces the result with the jalr target.</li><li>ALU control is written as Boolean equations on the instruction bits, so the main control unit needs no separate ALUOp signal.</li></ul>
+    <p class="left"><b>Still open.</b> A single-cycle design cannot be clocked faster than its slowest instruction.</p>
+    <div class="nums"><span><b>9,193</b> standard cells</span><span><b>87,932 µm²</b> cell area</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#cpu">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Single_Cycle_RISC_V">Code</a></div>
+  </div>
+</article>
+<article class="case" data-cat="vision">
+  <img src="assets/segmentation.jpg" alt="" loading="lazy" style="object-position:left top">
+  <div>
+    <h2>Image Segmentation by Staged Superpixel Merging</h2>
+    <p class="src">Research at the Digital Image and Signal Processing Laboratory, with Prof. Jian-Jiun Ding, Python</p>
+    <p class="q">Can an image be segmented by starting with far too many regions and merging the ones that belong together?</p>
+    <p>K-means superpixels in position and YCbCr, followed by three merge stages. Two neighbors merge when their mean color, the edge and ridge strength along their shared boundary, and their texture are similar enough. I also wrote three classical segmentation methods from scratch as baselines.</p>
+    <ul><li>Regions of 20 pixels or more fall from 871 to 681, then 595, then 513, or to 500 with the alternative last stage.</li><li>The third stage adapts its threshold to each pair: small regions merge more easily, and pairs with a short shared boundary merge less easily.</li><li>The superpixel stage dominates the runtime: 2,049 s on a 512 by 512 image, against seconds for the last two stages.</li></ul>
+    <p class="left"><b>Still open.</b> Thousands of regions smaller than 20 pixels survive every stage.</p>
+    <div class="nums"><span><b>4</b> stages</span><span><b>15</b> fundamentals also implemented</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#seg">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Image_Segmentation">Code</a></div>
+  </div>
+</article>
+<article class="case" data-cat="routing">
+  <img src="assets/chords.png" alt="" loading="lazy">
+  <div>
+    <h2>Maximum Planar Subset</h2>
+    <p class="src">Algorithms course, Fall 2025, C++17</p>
+    <p class="q">Of all the connections drawn across a circle, how many can share one layer without crossing?</p>
+    <p>Dynamic programming over intervals of the circle, written twice: top-down with memoization and bottom-up. Both keep their tables in hash maps, so only computed subproblems use memory.</p>
+    <ul><li>At 10,000 endpoints, top-down takes 6.5 s and bottom-up takes 45.4 s, and top-down uses one third of the memory.</li><li>Top-down wins because it skips the subproblems the answer never needs. Bottom-up fills in every interval.</li><li>At 60,000 endpoints the gap is 5.4 minutes against 28 minutes.</li></ul>
+    <p class="left"><b>Still open.</b> Memory is the limit: the 60,000-endpoint case needs 81 GB even top-down.</p>
+    <div class="nums"><span><b>100,000</b> endpoints at most</span><span><b>566</b> chords kept</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#chords">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Maximum_Planar_Subset">Code</a></div>
+  </div>
+</article>
+<article class="case" data-cat="routing">
+  <img src="assets/sorting.png" alt="" loading="lazy" style="object-position:left top">
+  <div>
+    <h2>Sorting Algorithms</h2>
+    <p class="src">Algorithms course, Fall 2025, C++</p>
+    <p class="q">Do the textbook running times show up on a real machine?</p>
+    <p>Insertion sort, two merge sorts, and two quick sorts, timed on random, increasing, and decreasing input of up to one million numbers.</p>
+    <ul><li>On one million numbers in decreasing order, insertion sort takes 197 s and quick sort takes 0.03 s.</li><li>Quick sort stays fast on sorted input, where the textbook worst case is quadratic, because the pivot is the median of three values.</li><li>That pivot also beats a random pivot in every case: taking a median of three costs less than calling the random number generator.</li></ul>
+    
+    <div class="nums"><span><b>5</b> algorithms</span><span><b>3</b> input orders</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#sorting">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Sorting_Algorithms">Code</a></div>
+  </div>
+</article>
+<article class="case noimg" data-cat="systems">
+  
+  <div>
+    <h2>Load Balancing Proxy Server</h2>
+    <p class="src">Introduction to Computer Networks, Spring 2025, Python, team of three</p>
+    <p class="q">How does a proxy keep one browser on the same server while still spreading the load?</p>
+    <p>An HTTP proxy on raw TCP sockets in front of two backend servers, with round-robin scheduling, a file cache, and 502 and 504 handling. My part was the sticky sessions: the proxy sets a cookie naming the backend and follows it on later requests.</p>
+    <ul><li>Nine curl tests cover the round-robin order, the cookie overriding it, and both gateway errors.</li><li>Cached files stay available when a backend is down.</li></ul>
+    <p class="left"><b>Still open.</b> The cache is checked before the cookie, so a cached file is returned whichever backend the session belongs to.</p>
+    <div class="nums"><span><b>9</b> test cases</span><span><b>3.0 s</b> gateway timeout</span></div>
+    <div class="actions"><a class="btn solid" href="playground.html#proxy">Run it</a><a class="btn" href="https://github.com/Lawrence-Cheng/Load_Balancing_Proxy_Server">Code</a></div>
+  </div>
+</article>
+<article class="case noimg" data-cat="vision">
+  
+  <div>
+    <h2>Ergonomic Posture Monitor</h2>
+    <p class="src">Python, MediaPipe Pose</p>
+    <p class="q">Can a laptop webcam tell slouching apart from simply moving closer to the screen?</p>
+    <p>A monitor that tracks the nose, shoulders, and ears, turns them into three geometric measures, and warns on the live video.</p>
+    <ul><li>Neck length divided by shoulder width stays roughly constant at any distance, so it detects slouching where raw pixel distances cannot.</li><li>A head turn moves the nose like bad posture does. Comparing the nose-to-ear distances on each side catches it, and the posture checks pause.</li><li>A warning appears only after 10 to 15 consecutive frames, which removes flicker.</li></ul>
+    <p class="left"><b>Still open.</b> A frontal view cannot see lower-back slouching the way a side view would.</p>
+    <div class="nums"><span><b>0</b> extra hardware</span></div>
+    <div class="actions"><a class="btn" href="https://github.com/Lawrence-Cheng/Ergonomic_Posture_Monitor">Code</a></div>
+  </div>
+</article>
+</main>
+
+<footer><span>Lawrence Cheng, Taipei, Taiwan</span><a href="https://github.com/Lawrence-Cheng">github.com/Lawrence-Cheng</a></footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
